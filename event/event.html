@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management</title>
+    <style>
+        #eventForm { display: none; }
+        #eventDetails { display: none; }
+    </style>
+</head>
+<body>
+    <div>
+        <button id="eventTab">Events</button>
+        <div id="eventForm">
+            <input type="text" id="event_name" placeholder="Event Name" required>
+            <input type="text" id="budget_range" placeholder="Budget Range" required>
+            <input type="text" id="location" placeholder="Location" required>
+            <select id="event_planner_id" required>
+                <!-- Options for event planners will go here -->
+            </select>
+            <button id="addEventButton">Add Event</button>
+            <button id="showEventDetails">Event Details</button>
+        </div>
+    </div>
+    <div id="eventDetails"></div>
+
+    <script>
+        document.getElementById("eventTab").onclick = function() {
+            const form = document.getElementById("eventForm");
+            form.style.display = form.style.display === "none" ? "block" : "none";
+        };
+
+        document.getElementById("addEventButton").onclick = function() {
+            const eventName = document.getElementById("event_name").value;
+            const budgetRange = document.getElementById("budget_range").value;
+            const location = document.getElementById("location").value;
+            const eventPlannerId = document.getElementById("event_planner_id").value;
+
+            fetch('/add_event.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event_name: eventName, budget_range: budgetRange, location: location, event_planner_id: eventPlannerId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                document.getElementById("event_name").value = "";
+                document.getElementById("budget_range").value = "";
+                document.getElementById("location").value = "";
+            })
+            .catch(error => console.error('Error:', error));
+        };
+
+        document.getElementById("showEventDetails").onclick = function() {
+            fetch('/get_events.php')
+            .then(response => response.json())
+            .then(data => {
+                const detailsDiv = document.getElementById("eventDetails");
+                detailsDiv.innerHTML = ""; // Clear previous details
+                data.forEach(event => {
+                    const eventDiv = document.createElement("div");
+                    eventDiv.innerHTML = `
+                        <p>Name: ${event.event_name}, Budget: ${event.budget_range}, Location: ${event.location}</p>
+                        <button onclick="editEvent(${event.id})">Edit</button>
+                        <button onclick="deleteEvent(${event.id})">Delete</button>
+                    `;
+                    detailsDiv.appendChild(eventDiv);
+                });
+                detailsDiv.style.display = "block";
+            })
+            .catch(error => console.error('Error:', error));
+        };
+
+        function deleteEvent(eventId) {
+            fetch(`/delete_event.php?id=${eventId}`, { method: 'GET' })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message);
+                document.getElementById("showEventDetails").click(); // Refresh event details
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function editEvent(eventId) {
+            const budgetRange = prompt("Enter new budget range:");
+            const location = prompt("Enter new location:");
+
+            if (budgetRange && location) {
+                fetch('/edit_event.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: eventId, budget_range: budgetRange, location: location })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    alert(data.message);
+                    document.getElementById("showEventDetails").click(); // Refresh event details
+                })
+                .catch(error => console.error('Error:', error));
+            } else {
+                alert("Both fields are required for editing.");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventConnect - Sign Up</title>
+    <script src="uvalid.js"></script>
+    <style>
+        /* Global reset and font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: Karma;
+            overflow: hidden; /* Prevent scrolling */
+        }
+
+        /* Background Video */
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Centering the content */
+        .content {
+            height: 100vh; /* Full height of the viewport */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        /* Form Container */
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        .signup-form h2 {
+            margin-bottom: 20px;
+            color: #17331A;
+        }
+
+        .signup-form input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccccccb1;
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .signup-form button {
+            width: 80%;
+            padding: 10px;
+            background-color: #17331A;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .signup-form button:hover {
+            background-color: #145527;
+        }
+
+        /* Navigation bar */
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: white;
+            padding: 15px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        footer a {
+            margin: 0 10px;
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Video -->
+    <video class="bg-video" autoplay muted loop>
+        <source src="http://localhost/eventconnect/Registration/photos/signvideo.mp4" type="video/mp4"> <!-- Replace with your video path -->
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="home2.html">HOME</a>
+        <a href="aboutus.html">ABOUT US</a>
+    </nav>
+
+    <!-- Centered content area -->
+    <div class="content">
+        <div class="signup-form">
+            <h2>Sign up here!</h2>
+            <form name="myForm" onsubmit="return validateForm()" action="usign.php" method="post">
+                <div class="signup-form">
+                    <input type="text" name="first_name" placeholder="First Name" required>
+                    <input type="text" name="last_name" placeholder="Last Name" required>
+                    <input type="email" name="email" placeholder="e-mail" required>
+                    <input type="tel" name="phone" placeholder="Phone" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm password" required>
+                    <button type="submit">Sign Up</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>EventConnect Copyright © 2024 All Rights Reserved |
+           <a href="privacy.html">Privacy Policy</a> |
+           <a href="terms.html">Terms & Conditions</a>
+        </p>
+    </footer>
+</body>
+</html>

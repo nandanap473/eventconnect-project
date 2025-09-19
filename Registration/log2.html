@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Karma;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Video Background */
+        .video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            width: 80%;
+            color: #17331A;
+            z-index: 2;
+        }
+
+        .event-planners, .clients {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+            margin: 0 10px;
+            border-radius: 10px;
+        }
+
+        .content h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .login-btn, .signup-btn {
+            padding: 10px 20px;
+            font-size: 1em;
+            background-color: rgb(255, 255, 255);
+            color: rgb(46, 86, 48);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .divider {
+            width: 2px;
+            background-color: black;
+            margin: 0 10px;
+        }
+
+        footer {
+            background-color: white;
+            padding: 30px;
+            text-align: center;
+            width: 100%;
+            margin-top: auto;
+            z-index: 2;
+        }
+
+        /* Footer links styling */
+        .footer a {
+            text-decoration: none;  /* Remove underline */
+            color: #aaa;  /* Lighter color for subtle links */
+            margin: 0 10px;
+            font-size: 14px;  /* Small text size */
+        }
+
+        .footer a:hover {
+            color: #888;  /* Slightly darker on hover, but still subtle */
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                width: 100%;
+            }
+            .divider {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+            <source src="http://localhost/eventconnect\Registration\photos\signvideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="http://localhost/eventconnect\Registration\home2.html">HOME</a></li>
+            <li><a href="http://localhost/eventconnect\Registration\aboutus.html">ABOUT US</a></li>
+            <li><a href="http://localhost/eventconnect\Registration\log2.html">REGISTER</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="event-planners">
+            <h2>For Event Planners</h2>
+            <p>An opportunity to elevate your business</p>
+            <button class="login-btn" onclick="location.href='signin.php'">Login</button>
+            <p>Don't have an account?</p>
+            <button class="signup-btn" onclick="location.href='esign.html'">Sign up</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="clients">
+            <h2>For Clients</h2>
+            <p>Where your event vision comes to life</p>
+            <button class="login-btn" onclick="location.href='signin.php'">Login</button>
+            <p>Don't have an account?</p>
+            <button class="signup-btn" onclick="window.location.href='usign1.html'">Sign up</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>EventConnect Copyright © 2024 All Rights Reserved</p>
+        <p>
+            <a href="#">Terms & Conditions</a> | 
+            <a href="#">Privacy Policy</a>
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* styles.css */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+th {
+    background-color:  #FBF8D7;
+    padding: 8px;
+    border: 1px solid #dddddd;
+}
+td {
+    padding: 8px;
+    border: 1px solid #dddddd;
+}
+tr:hover {
+    background-color: #FBF8D7; /* Change background color on hover */
+}

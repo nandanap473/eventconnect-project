@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EventConnect</title>
+    <style>
+        /* Overall page layout */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Top Navigation */
+        .top-nav {
+            display: flex;
+            justify-content: center;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+        }
+
+        /* Main layout */
+        .container {
+            display: flex;
+            flex: 1;
+            flex-direction: row;
+        }
+
+        /* Left panel */
+        .left-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #F8AFA6;
+            color: white;
+        }
+
+        /* Section 1 styling */
+        .section-1 {
+            background-color: #F8AFA6;
+            color: white;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .section-1 h2 {
+            font-size: 1.5em;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Section 2 container */
+        .section-2 {
+            background-color: white;
+            color: #333;
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sub-sections within Section 2 */
+        .about-us {
+            background-color: #D95F54;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50%;
+            padding: 20px;
+            font-weight: bold;
+            font-size: 1.5em;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .about-text {
+            width: 50%;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .about-text p {
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        /* Right panel (image) */
+        .right-panel {
+            flex: 1;
+            background-image: url('photos/17.jpg'); /* Replace with your image path */
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px 10px;
+            background-color: #f1f1f1;
+            font-size: 0.9em;
+            color: #333;
+            border-top: 1px solid #ddd;
+        }
+
+        footer p {
+            margin: 0;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <a href="home2.html">Home</a>
+        <a href="logout.php">Logout</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <!-- Section 1 -->
+            <div class="section-1">
+                <h2>EventConnect is a platform that connects event planners with customers.</h2>
+            </div>
+            
+            <!-- Section 2 -->
+            <div class="section-2">
+                <!-- Sub-section for "ABOUT US" label -->
+                <div class="about-us">ABOUT US</div>
+                
+                <!-- Sub-section for detailed description -->
+                <div class="about-text">
+                    <p>Customers can browse, compare, and choose event planners based on their portfolios, reviews, and services.
+                    Event planners can create profiles to showcase their expertise, past projects, and client testimonials to attract clients.</p>
+                    <p>The platform ensures smooth and efficient collaboration between customers and event planners for various occasions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <!-- Background image applied through CSS -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 EventConnect | FAQ | Privacy Policy | Cookies Policy</p>
+    </footer>
+</body>
+</html>
+
